@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   build-macos:
+    name: Build macOS - ${{ matrix.artifact }}
     strategy:
       fail-fast: false
       matrix:
@@ -16,11 +17,13 @@ jobs:
           - runner: macos-15-intel
             arch: x86_64
             artifact: Intel
+
           - runner: macos-15
             arch: arm64
             artifact: Apple-Silicon
 
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
 
     steps:
       - name: Checkout source
@@ -31,17 +34,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build native macOS app and DMG
+      - name: Check runner architecture
+        run: |
+          echo "Runner: ${{ matrix.runner }}"
+          echo "Expected architecture: ${{ matrix.arch }}"
+          echo "Actual architecture: $(uname -m)"
+          test "$(uname -m)" = "${{ matrix.arch }}"
+
+      - name: Build PackPilot macOS
         run: |
           chmod +x macOS/build_macos.command
-          test "$(uname -m)" = "${{ matrix.arch }}"
           macOS/build_macos.command
 
-      - name: Verify DMG and executable architecture
+      - name: Verify DMG
         run: |
-          test -f "dist/PackPilot_v77.9_macOS_${{ matrix.arch }}.dmg"
-          hdiutil verify "dist/PackPilot_v77.9_macOS_${{ matrix.arch }}.dmg"
-          ls -lh "dist/PackPilot_v77.9_macOS_${{ matrix.arch }}.dmg"
+          DMG="dist/PackPilot_v77.9_macOS_${{ matrix.arch }}.dmg"
+
+          if [ ! -f "$DMG" ]; then
+            echo "ERROR: Nie znaleziono pliku $DMG"
+            exit 1
+          fi
+
+          hdiutil verify "$DMG"
+          ls -lh "$DMG"
 
       - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
@@ -49,3 +64,4 @@ jobs:
           name: PackPilot-v77.9-macOS-${{ matrix.artifact }}
           path: dist/PackPilot_v77.9_macOS_${{ matrix.arch }}.dmg
           if-no-files-found: error
+          retention-days: 30
