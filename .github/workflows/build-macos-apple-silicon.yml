@@ -1,0 +1,54 @@
+
+name: Build PackPilot v77.9 macOS Apple Silicon
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos-arm64:
+    name: Build PackPilot ARM64 (M1-M4)
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Apple Silicon runner
+        run: |
+          echo "Checking macOS architecture..."
+          echo "Architecture: $(uname -m)"
+          test "$(uname -m)" = "arm64"
+
+      - name: Build PackPilot ARM64
+        run: |
+          chmod +x macOS/build_macos.command
+          macOS/build_macos.command
+
+      - name: Verify DMG
+        run: |
+          DMG="dist/PackPilot_v77.9_macOS_arm64.dmg"
+
+          if [ ! -f "$DMG" ]; then
+            echo "ERROR: DMG file not found: $DMG"
+            exit 1
+          fi
+
+          hdiutil verify "$DMG"
+          ls -lh "$DMG"
+
+      - name: Upload Apple Silicon DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: PackPilot-v77.9-macOS-Apple-Silicon
+          path: dist/PackPilot_v77.9_macOS_arm64.dmg
+          if-no-files-found: error
+          retention-days: 30
