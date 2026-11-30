@@ -1,5 +1,5 @@
 
-name: Build PackPilot v77.9 macOS DMG
+name: Build PackPilot v77.9 macOS Intel
 
 on:
   workflow_dispatch:
@@ -8,21 +8,9 @@ permissions:
   contents: read
 
 jobs:
-  build-macos:
-    name: Build macOS - ${{ matrix.artifact }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-15-intel
-            arch: x86_64
-            artifact: Intel
-
-          - runner: macos-15
-            arch: arm64
-            artifact: Apple-Silicon
-
-    runs-on: ${{ matrix.runner }}
+  build-macos-intel:
+    name: Build PackPilot Intel
+    runs-on: macos-15-intel
     timeout-minutes: 45
 
     steps:
@@ -34,34 +22,27 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check runner architecture
+      - name: Verify Intel runner
         run: |
-          echo "Runner: ${{ matrix.runner }}"
-          echo "Expected architecture: ${{ matrix.arch }}"
-          echo "Actual architecture: $(uname -m)"
-          test "$(uname -m)" = "${{ matrix.arch }}"
+          echo "Architecture: $(uname -m)"
+          test "$(uname -m)" = "x86_64"
 
-      - name: Build PackPilot macOS
+      - name: Build PackPilot
         run: |
           chmod +x macOS/build_macos.command
           macOS/build_macos.command
 
       - name: Verify DMG
         run: |
-          DMG="dist/PackPilot_v77.9_macOS_${{ matrix.arch }}.dmg"
-
-          if [ ! -f "$DMG" ]; then
-            echo "ERROR: Nie znaleziono pliku $DMG"
-            exit 1
-          fi
-
+          DMG="dist/PackPilot_v77.9_macOS_x86_64.dmg"
+          test -f "$DMG"
           hdiutil verify "$DMG"
           ls -lh "$DMG"
 
-      - name: Upload DMG artifact
+      - name: Upload Intel DMG
         uses: actions/upload-artifact@v4
         with:
-          name: PackPilot-v77.9-macOS-${{ matrix.artifact }}
-          path: dist/PackPilot_v77.9_macOS_${{ matrix.arch }}.dmg
+          name: PackPilot-v77.9-macOS-Intel
+          path: dist/PackPilot_v77.9_macOS_x86_64.dmg
           if-no-files-found: error
           retention-days: 30
