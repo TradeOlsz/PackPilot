@@ -4,207 +4,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PackPilot – Pobierz</title>
-
+<title>PackPilot – Oficjalna strona pobierania</title>
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:35px 16px;
+ background:#0b0f16;color:#f4f7fb;
+ font-family:Arial,sans-serif;
+ display:flex;align-items:center;justify-content:center
 }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: #0b0f16;
-    color: #f4f7fb;
-    font-family: Arial, sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 14px;
+main{width:100%;max-width:1100px}
+header{text-align:center;margin-bottom:38px}
+.brand{
+ display:flex;justify-content:center;align-items:center;
+ gap:13px;margin-bottom:14px
 }
-
-main {
-    width: 100%;
-    max-width: 1140px;
+.brand-mark{
+ width:48px;height:48px;border-radius:14px;
+ background:#347fe8;display:grid;place-items:center;
+ font-size:27px;font-weight:bold
 }
-
-.panel {
-    background: #151c28;
-    border: 1px solid #283447;
-    border-radius: 32px;
-    padding: 36px;
+h1{font-size:43px;margin:0;letter-spacing:-1px}
+header p{font-size:18px;color:#aab4c4;margin:13px 0}
+.version{
+ display:inline-block;color:#91baff;background:#172b49;
+ border:1px solid #284c7b;border-radius:20px;
+ padding:7px 15px;font-size:13px
 }
-
-.item {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    padding: 25px 0;
-    border-bottom: 1px solid #283447;
+.panel{
+ background:#151c28;border:1px solid #283447;
+ border-radius:30px;padding:35px
 }
-
-.item:first-child {
-    padding-top: 20px;
+.item{
+ display:flex;align-items:center;gap:22px;
+ padding:25px 0;border-bottom:1px solid #283447
 }
-
-.item:last-child {
-    border-bottom: none;
-    padding-bottom: 20px;
+.item:first-child{padding-top:15px}
+.item:last-child{border:0;padding-bottom:15px}
+.logo{
+ width:68px;height:68px;flex-shrink:0;
+ background:#202d42;border-radius:20px;
+ display:flex;align-items:center;justify-content:center
 }
-
-.logo {
-    width: 68px;
-    height: 68px;
-    flex-shrink: 0;
-    background: #202d42;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.logo svg{width:38px;height:38px}
+.info{flex:1;min-width:0}
+h2{font-size:26px;margin:0 0 7px}
+.info p{font-size:19px;color:#aab4c4;margin:0}
+.download{
+ min-width:147px;text-align:center;padding:18px 28px;
+ background:#347fe8;color:white;text-decoration:none;
+ border-radius:17px;font-size:21px;font-weight:bold;
+ transition:.2s
 }
-
-.logo svg {
-    width: 38px;
-    height: 38px;
-}
-
-.info {
-    flex: 1;
-    min-width: 0;
-}
-
-h2 {
-    margin: 0 0 7px;
-    font-size: 27px;
-}
-
-p {
-    margin: 0;
-    color: #aab4c4;
-    font-size: 20px;
-}
-
-.download {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 147px;
-    padding: 18px 28px;
-    background: #347fe8;
-    color: white;
-    text-decoration: none;
-    border-radius: 17px;
-    font-size: 21px;
-    font-weight: bold;
-    transition: background .2s, transform .2s;
-}
-
-.download:hover {
-    background: #2169cf;
-    transform: translateY(-2px);
-}
-
-@media (max-width: 600px) {
-    .panel {
-        padding: 18px;
-        border-radius: 23px;
-    }
-
-    .item {
-        gap: 13px;
-        flex-wrap: wrap;
-    }
-
-    .logo {
-        width: 55px;
-        height: 55px;
-    }
-
-    .logo svg {
-        width: 31px;
-        height: 31px;
-    }
-
-    h2 {
-        font-size: 20px;
-    }
-
-    p {
-        font-size: 15px;
-    }
-
-    .download {
-        width: 100%;
-        margin-top: 8px;
-        padding: 14px;
-        font-size: 18px;
-    }
+.download:hover{background:#2169cf;transform:translateY(-2px)}
+footer{text-align:center;color:#687589;font-size:13px;margin-top:25px}
+@media(max-width:600px){
+ .panel{padding:18px;border-radius:22px}
+ h1{font-size:34px}
+ header p{font-size:15px}
+ .item{gap:13px;flex-wrap:wrap}
+ .logo{width:55px;height:55px}
+ .logo svg{width:31px;height:31px}
+ h2{font-size:20px}
+ .info p{font-size:15px}
+ .download{width:100%;margin-top:8px;padding:14px;font-size:18px}
 }
 </style>
 </head>
-
 <body>
 <main>
-<div class="panel">
 
-    <!-- WINDOWS -->
-    <div class="item">
-        <div class="logo">
-            <svg viewBox="0 0 48 48" aria-label="Windows" role="img">
-                <path fill="#00A4EF" d="M3 9.5 21 7v16H3V9.5zm20-2.8L45 3v20H23V6.7zM3 25h18v16L3 38.5V25zm20 0h22v20l-22-3.1V25z"/>
-            </svg>
-        </div>
+<header>
+ <div class="brand">
+  <div class="brand-mark">P</div>
+  <h1>PackPilot</h1>
+ </div>
+ <p>Inteligentna automatyzacja wysyłek w Apilo</p>
+ <span class="version">OFICJALNA WERSJA · v77.9</span>
+</header>
 
-        <div class="info">
-            <h2>Windows</h2>
-            <p>Instalator EXE · v75.8</p>
-        </div>
+<section class="panel">
 
-        <a class="download"
-           href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_Setup_v75.8.exe">
-           Pobierz
-        </a>
-    </div>
+ <div class="item">
+  <div class="logo">
+   <svg viewBox="0 0 48 48" aria-label="Windows">
+    <path fill="#00A4EF" d="M3 9.5 21 7v16H3V9.5zm20-2.8L45 3v20H23V6.7zM3 25h18v16L3 38.5V25zm20 0h22v20l-22-3.1V25z"/>
+   </svg>
+  </div>
+  <div class="info">
+   <h2>Windows</h2>
+   <p>Instalator EXE · v75.8</p>
+  </div>
+  <a class="download" href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_Setup_v75.8.exe">Pobierz</a>
+ </div>
 
-    <!-- APPLE SILICON -->
-    <div class="item">
-        <div class="logo">
-            <svg viewBox="0 0 384 512" aria-label="Apple" role="img">
-                <path fill="#f4f7fb" d="M318.7 268.7c-.2-36.7 16.4-64.3 50-84.7-18.8-26.9-47.2-41.7-84.8-44.6-35.6-2.8-74.5 20.8-88.8 20.8-15.1 0-49.5-19.8-76.6-19.8C62.5 141.3 0 187.4 0 280.5c0 27.5 5 55.9 15 85.2 13.4 36.7 61.7 126.6 112.1 125.1 24.9-.6 42.5-17.7 75.5-17.7 32 0 48.3 17.7 76.6 17.7 50.8-.7 94.5-82.4 107.3-119.2-68.1-32.1-67.8-94.9-67.8-92.9zM262.5 104.1c27.4-32.5 24.9-62.1 24.1-72.7-24.2 1.4-52.2 16.5-68.1 34.2-17.6 19.1-27.9 42.7-25.7 69.3 26.2 2 50.1-11.4 69.7-30.8z"/>
-            </svg>
-        </div>
+ <div class="item">
+  <div class="logo">
+   <svg viewBox="0 0 384 512" aria-label="Apple">
+    <path fill="#f4f7fb" d="M318.7 268.7c-.2-36.7 16.4-64.3 50-84.7-18.8-26.9-47.2-41.7-84.8-44.6-35.6-2.8-74.5 20.8-88.8 20.8-15.1 0-49.5-19.8-76.6-19.8C62.5 141.3 0 187.4 0 280.5c0 27.5 5 55.9 15 85.2 13.4 36.7 61.7 126.6 112.1 125.1 24.9-.6 42.5-17.7 75.5-17.7 32 0 48.3 17.7 76.6 17.7 50.8-.7 94.5-82.4 107.3-119.2-68.1-32.1-67.8-94.9-67.8-92.9zM262.5 104.1c27.4-32.5 24.9-62.1 24.1-72.7-24.2 1.4-52.2 16.5-68.1 34.2-17.6 19.1-27.9 42.7-25.7 69.3 26.2 2 50.1-11.4 69.7-30.8z"/>
+   </svg>
+  </div>
+  <div class="info">
+   <h2>Mac — Apple Silicon</h2>
+   <p>M1, M2, M3, M4 · v77.9</p>
+  </div>
+  <a class="download" href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_arm64.dmg">Pobierz</a>
+ </div>
 
-        <div class="info">
-            <h2>Mac — Apple Silicon</h2>
-            <p>M1, M2, M3, M4 · v77.9</p>
-        </div>
+ <div class="item">
+  <div class="logo">
+   <svg viewBox="0 0 384 512" aria-label="Apple">
+    <path fill="#f4f7fb" d="M318.7 268.7c-.2-36.7 16.4-64.3 50-84.7-18.8-26.9-47.2-41.7-84.8-44.6-35.6-2.8-74.5 20.8-88.8 20.8-15.1 0-49.5-19.8-76.6-19.8C62.5 141.3 0 187.4 0 280.5c0 27.5 5 55.9 15 85.2 13.4 36.7 61.7 126.6 112.1 125.1 24.9-.6 42.5-17.7 75.5-17.7 32 0 48.3 17.7 76.6 17.7 50.8-.7 94.5-82.4 107.3-119.2-68.1-32.1-67.8-94.9-67.8-92.9zM262.5 104.1c27.4-32.5 24.9-62.1 24.1-72.7-24.2 1.4-52.2 16.5-68.1 34.2-17.6 19.1-27.9 42.7-25.7 69.3 26.2 2 50.1-11.4 69.7-30.8z"/>
+   </svg>
+  </div>
+  <div class="info">
+   <h2>Mac — Intel</h2>
+   <p>Procesory Intel · v77.9</p>
+  </div>
+  <a class="download" href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_x86_64.dmg">Pobierz</a>
+ </div>
 
-        <a class="download"
-           href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_arm64.dmg">
-           Pobierz
-        </a>
-    </div>
+</section>
 
-    <!-- MAC INTEL -->
-    <div class="item">
-        <div class="logo">
-            <svg viewBox="0 0 384 512" aria-label="Apple" role="img">
-                <path fill="#f4f7fb" d="M318.7 268.7c-.2-36.7 16.4-64.3 50-84.7-18.8-26.9-47.2-41.7-84.8-44.6-35.6-2.8-74.5 20.8-88.8 20.8-15.1 0-49.5-19.8-76.6-19.8C62.5 141.3 0 187.4 0 280.5c0 27.5 5 55.9 15 85.2 13.4 36.7 61.7 126.6 112.1 125.1 24.9-.6 42.5-17.7 75.5-17.7 32 0 48.3 17.7 76.6 17.7 50.8-.7 94.5-82.4 107.3-119.2-68.1-32.1-67.8-94.9-67.8-92.9zM262.5 104.1c27.4-32.5 24.9-62.1 24.1-72.7-24.2 1.4-52.2 16.5-68.1 34.2-17.6 19.1-27.9 42.7-25.7 69.3 26.2 2 50.1-11.4 69.7-30.8z"/>
-            </svg>
-        </div>
+<footer>PackPilot · Oficjalna strona pobierania</footer>
 
-        <div class="info">
-            <h2>Mac — Intel</h2>
-            <p>Procesory Intel · v77.9</p>
-        </div>
-
-        <a class="download"
-           href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_x86_64.dmg">
-           Pobierz
-        </a>
-    </div>
-
-</div>
 </main>
 </body>
 </html>
