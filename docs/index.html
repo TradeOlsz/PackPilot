@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PackPilot — Pobierz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b0f16;color:#f4f7fb;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:25px}
+main{width:100%;max-width:760px;text-align:center}
+.logo{font-size:38px;font-weight:bold;background:#347ee8;border-radius:20px;width:75px;height:75px;display:grid;place-items:center;margin:auto auto 18px}
+h1{font-size:48px;margin:0}
+.sub{color:#aab4c4;margin:12px 0 30px}
+.panel{background:#151c28;border:1px solid #283447;border-radius:22px;padding:24px;text-align:left}
+.item{display:flex;align-items:center;gap:16px;padding:19px 0;border-bottom:1px solid #283447}
+.item:last-child{border:0}
+.icon{font-size:27px;background:#202c40;border-radius:13px;padding:12px}
+.details{flex:1}
+.name{font-size:18px;font-weight:bold}
+.meta{font-size:13px;color:#aab4c4;margin-top:5px}
+.btn{background:#3988f5;color:white;text-decoration:none;padding:12px 20px;border-radius:11px;font-weight:bold}
+.btn:hover{background:#226bd0}
+.note{font-size:13px;color:#aab4c4;line-height:1.6;margin-top:22px}
+footer{color:#7f8ba0;font-size:12px;margin-top:25px}
+@media(max-width:550px){.item{flex-wrap:wrap}.details{min-width:65%}.btn{margin-left:58px;flex:1;text-align:center}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">P</div>
+<h1>PackPilot</h1>
+<p class="sub">Automatyzacja przesyłek w Apilo. Pobierz odpowiednią wersję programu.</p>
+<section class="panel">
+<div class="item">
+<div class="icon">▦</div>
+<div class="details"><div class="name">Windows</div><div class="meta">Instalator EXE · v75.8</div></div>
+<a class="btn" href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_Setup_v75.8.exe">Pobierz</a>
+</div>
+<div class="item">
+<div class="icon"></div>
+<div class="details"><div class="name">Mac — Apple Silicon</div><div class="meta">M1, M2, M3, M4 · v77.9</div></div>
+<a class="btn" href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_arm64.dmg">Pobierz</a>
+</div>
+<div class="item">
+<div class="icon"></div>
+<div class="details"><div class="name">Mac — Intel</div><div class="meta">Procesory Intel · v77.9</div></div>
+<a class="btn" href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_x86_64.dmg">Pobierz</a>
+</div>
+</section>
+<p class="note">Wybierz wersję odpowiednią dla swojego komputera. Przy pierwszym uruchomieniu macOS może wyświetlić ostrzeżenie bezpieczeństwa.</p>
+<footer>PackPilot · Oficjalna strona pobierania</footer>
+</main>
+</body>
+</html>
