@@ -4,52 +4,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PackPilot — Pobierz</title>
+<title>PackPilot – Pobierz</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#0b0f16;color:#f4f7fb;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:25px}
-main{width:100%;max-width:760px;text-align:center}
-.logo{font-size:38px;font-weight:bold;background:#347ee8;border-radius:20px;width:75px;height:75px;display:grid;place-items:center;margin:auto auto 18px}
-h1{font-size:48px;margin:0}
-.sub{color:#aab4c4;margin:12px 0 30px}
-.panel{background:#151c28;border:1px solid #283447;border-radius:22px;padding:24px;text-align:left}
-.item{display:flex;align-items:center;gap:16px;padding:19px 0;border-bottom:1px solid #283447}
-.item:last-child{border:0}
-.icon{font-size:27px;background:#202c40;border-radius:13px;padding:12px}
-.details{flex:1}
-.name{font-size:18px;font-weight:bold}
-.meta{font-size:13px;color:#aab4c4;margin-top:5px}
-.btn{background:#3988f5;color:white;text-decoration:none;padding:12px 20px;border-radius:11px;font-weight:bold}
-.btn:hover{background:#226bd0}
-.note{font-size:13px;color:#aab4c4;line-height:1.6;margin-top:22px}
-footer{color:#7f8ba0;font-size:12px;margin-top:25px}
-@media(max-width:550px){.item{flex-wrap:wrap}.details{min-width:65%}.btn{margin-left:58px;flex:1;text-align:center}h1{font-size:38px}}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0b0f16;
+    color: #f4f7fb;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 14px;
+}
+
+main {
+    width: 100%;
+    max-width: 1140px;
+}
+
+.panel {
+    background: #151c28;
+    border: 1px solid #283447;
+    border-radius: 32px;
+    padding: 36px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 25px 0;
+    border-bottom: 1px solid #283447;
+}
+
+.item:first-child {
+    padding-top: 20px;
+}
+
+.item:last-child {
+    border-bottom: none;
+    padding-bottom: 20px;
+}
+
+.logo {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    background: #202d42;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo svg {
+    width: 38px;
+    height: 38px;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+}
+
+h2 {
+    margin: 0 0 7px;
+    font-size: 27px;
+}
+
+p {
+    margin: 0;
+    color: #aab4c4;
+    font-size: 20px;
+}
+
+.download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 147px;
+    padding: 18px 28px;
+    background: #347fe8;
+    color: white;
+    text-decoration: none;
+    border-radius: 17px;
+    font-size: 21px;
+    font-weight: bold;
+    transition: background .2s, transform .2s;
+}
+
+.download:hover {
+    background: #2169cf;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .panel {
+        padding: 18px;
+        border-radius: 23px;
+    }
+
+    .item {
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .logo svg {
+        width: 31px;
+        height: 31px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .download {
+        width: 100%;
+        margin-top: 8px;
+        padding: 14px;
+        font-size: 18px;
+    }
+}
 </style>
 </head>
+
 <body>
 <main>
-<div class="logo">P</div>
-<h1>PackPilot</h1>
-<p class="sub">Automatyzacja przesyłek w Apilo. Pobierz odpowiednią wersję programu.</p>
-<section class="panel">
-<div class="item">
-<div class="icon">▦</div>
-<div class="details"><div class="name">Windows</div><div class="meta">Instalator EXE · v75.8</div></div>
-<a class="btn" href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_Setup_v75.8.exe">Pobierz</a>
+<div class="panel">
+
+    <!-- WINDOWS -->
+    <div class="item">
+        <div class="logo">
+            <svg viewBox="0 0 48 48" aria-label="Windows" role="img">
+                <path fill="#00A4EF" d="M3 9.5 21 7v16H3V9.5zm20-2.8L45 3v20H23V6.7zM3 25h18v16L3 38.5V25zm20 0h22v20l-22-3.1V25z"/>
+            </svg>
+        </div>
+
+        <div class="info">
+            <h2>Windows</h2>
+            <p>Instalator EXE · v75.8</p>
+        </div>
+
+        <a class="download"
+           href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_Setup_v75.8.exe">
+           Pobierz
+        </a>
+    </div>
+
+    <!-- APPLE SILICON -->
+    <div class="item">
+        <div class="logo">
+            <svg viewBox="0 0 384 512" aria-label="Apple" role="img">
+                <path fill="#f4f7fb" d="M318.7 268.7c-.2-36.7 16.4-64.3 50-84.7-18.8-26.9-47.2-41.7-84.8-44.6-35.6-2.8-74.5 20.8-88.8 20.8-15.1 0-49.5-19.8-76.6-19.8C62.5 141.3 0 187.4 0 280.5c0 27.5 5 55.9 15 85.2 13.4 36.7 61.7 126.6 112.1 125.1 24.9-.6 42.5-17.7 75.5-17.7 32 0 48.3 17.7 76.6 17.7 50.8-.7 94.5-82.4 107.3-119.2-68.1-32.1-67.8-94.9-67.8-92.9zM262.5 104.1c27.4-32.5 24.9-62.1 24.1-72.7-24.2 1.4-52.2 16.5-68.1 34.2-17.6 19.1-27.9 42.7-25.7 69.3 26.2 2 50.1-11.4 69.7-30.8z"/>
+            </svg>
+        </div>
+
+        <div class="info">
+            <h2>Mac — Apple Silicon</h2>
+            <p>M1, M2, M3, M4 · v77.9</p>
+        </div>
+
+        <a class="download"
+           href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_arm64.dmg">
+           Pobierz
+        </a>
+    </div>
+
+    <!-- MAC INTEL -->
+    <div class="item">
+        <div class="logo">
+            <svg viewBox="0 0 384 512" aria-label="Apple" role="img">
+                <path fill="#f4f7fb" d="M318.7 268.7c-.2-36.7 16.4-64.3 50-84.7-18.8-26.9-47.2-41.7-84.8-44.6-35.6-2.8-74.5 20.8-88.8 20.8-15.1 0-49.5-19.8-76.6-19.8C62.5 141.3 0 187.4 0 280.5c0 27.5 5 55.9 15 85.2 13.4 36.7 61.7 126.6 112.1 125.1 24.9-.6 42.5-17.7 75.5-17.7 32 0 48.3 17.7 76.6 17.7 50.8-.7 94.5-82.4 107.3-119.2-68.1-32.1-67.8-94.9-67.8-92.9zM262.5 104.1c27.4-32.5 24.9-62.1 24.1-72.7-24.2 1.4-52.2 16.5-68.1 34.2-17.6 19.1-27.9 42.7-25.7 69.3 26.2 2 50.1-11.4 69.7-30.8z"/>
+            </svg>
+        </div>
+
+        <div class="info">
+            <h2>Mac — Intel</h2>
+            <p>Procesory Intel · v77.9</p>
+        </div>
+
+        <a class="download"
+           href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_x86_64.dmg">
+           Pobierz
+        </a>
+    </div>
+
 </div>
-<div class="item">
-<div class="icon"></div>
-<div class="details"><div class="name">Mac — Apple Silicon</div><div class="meta">M1, M2, M3, M4 · v77.9</div></div>
-<a class="btn" href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_arm64.dmg">Pobierz</a>
-</div>
-<div class="item">
-<div class="icon"></div>
-<div class="details"><div class="name">Mac — Intel</div><div class="meta">Procesory Intel · v77.9</div></div>
-<a class="btn" href="https://github.com/TradeOlsz/PackPilot/releases/download/v77.9/PackPilot_v77.9_macOS_x86_64.dmg">Pobierz</a>
-</div>
-</section>
-<p class="note">Wybierz wersję odpowiednią dla swojego komputera. Przy pierwszym uruchomieniu macOS może wyświetlić ostrzeżenie bezpieczeństwa.</p>
-<footer>PackPilot · Oficjalna strona pobierania</footer>
 </main>
 </body>
 </html>
